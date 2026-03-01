@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>15분 집 정리 챌린지</title>
+    <style>
+        body { font-family: 'Pretendard', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background-color: #f0f4f8; }
+        .card { background: white; padding: 2rem; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; width: 80%; max-width: 400px; }
+        h1 { color: #334e68; font-size: 1.5rem; }
+        #mission { font-size: 1.2rem; font-weight: bold; color: #627d98; margin: 20px 0; min-height: 3em; display: flex; align-items: center; justify-content: center; }
+        button { background-color: #48bb78; color: white; border: none; padding: 15px 30px; border-radius: 10px; font-size: 1rem; cursor: pointer; transition: transform 0.2s; font-weight: bold; }
+        button:active { transform: scale(0.95); }
+        .timer { font-size: 2rem; margin-top: 20px; color: #ef4444; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>🧺 오늘의 정리 미션</h1>
+    <div id="mission">버튼을 눌러 미션을 확인하세요!</div>
+    <button onclick="getRandomMission()">Today's Clean Mission</button>
+    <div class="timer" id="timer">15:00</div>
+</div>
+
+<script>
+    const missions = [
+        "유통기한 지난 냉장고 소스들 버리기",
+        "거실 탁자 위 잡동사니 제자리 찾기",
+        "현관 구두 정리 및 바닥 닦기",
+        "싱크대 배수구 청소 및 물기 닦기",
+        "옷장에 안 입는 옷 3벌 골라내기",
+        "책상 위 서류 및 영수증 정리하기",
+        "욕실 거울 및 수도꼭지 광내기",
+        "침구 정리 및 돌돌이(찍찍이) 하기",
+        "쓰레기통 비우고 주변 닦기",
+        "소파 틈새 먼지 제거하기"
+    ];
+
+    let countdown;
+
+    function getRandomMission() {
+        // 랜덤 미션 선택
+        const randomIndex = Math.floor(Math.random() * missions.length);
+        document.getElementById('mission').innerText = missions[randomIndex];
+        
+        // 타이머 초기화 및 시작
+        clearInterval(countdown);
+        startTimer(15 * 60);
+    }
+
+    function startTimer(duration) {
+        let timer = duration, minutes, seconds;
+        const display = document.getElementById('timer');
+        
+        countdown = setInterval(function () {
+            minutes = parseInt(timer / 60, 10);
+            seconds = parseInt(timer % 60, 10);
+
+            minutes = minutes < 10 ? "0" + minutes : minutes;
+            seconds = seconds < 10 ? "0" + seconds : seconds;
+
+            display.textContent = minutes + ":" + seconds;
+
+            if (--timer < 0) {
+                clearInterval(countdown);
+                display.textContent = "완료! 고생하셨어요!";
+                alert("15분이 지났습니다! 오늘의 청소 끝!");
+            }
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>
